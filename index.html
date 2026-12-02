@@ -1,20 +1,34 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="my">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Özel İş Fırsatı - Profesyonel Kariyer Başvurusu</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>အွန်လိုင်းမှ အလုပ်လျှောက်ထားရန် - Myanmar Digital Career</title>
+
+    <!-- Fonts (Includes Myanmar script support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    fontFamily: {
+                        sans: ['"Noto Sans Myanmar"', 'Inter', 'sans-serif'],
+                    },
                     colors: {
-                        brand: { light: '#f0f9ff', DEFAULT: '#0ea5e9', dark: '#0f172a', telegram: '#229ED9' }
+                        brand: {
+                            light: '#eff6ff',
+                            DEFAULT: '#1d4ed8',
+                            dark: '#0f172a',
+                            accent: '#2563eb'
+                        }
                     }
                 }
             }
@@ -22,262 +36,350 @@
     </script>
 
     <style>
-        body {
-            -webkit-tap-highlight-color: transparent;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.9)), 
-                        url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
-            background-size: cover;
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
         }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .fade-in { animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        
-        .step-hidden { display: none; }
-        .quiz-option { transition: all 0.25s ease; }
-        .quiz-option:hover { border-color: #0ea5e9; background-color: #f0f9ff; transform: translateY(-2px); }
-        .quiz-option:active { transform: scale(0.98); }
-        
-        .blink-text { animation: blinker 1.5s linear infinite; }
-        @keyframes blinker { 50% { opacity: 0.4; } }
-        
-        input { transition: all 0.3s ease; }
-        input:focus { outline: none; border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2); }
     </style>
-
-   <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '3646439715523547');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=3646439715523547&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 </head>
-<body class="text-slate-800 font-sans antialiased min-h-screen flex items-center justify-center p-3 md:p-6">
+<body class="bg-slate-100 text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <div class="glass-card max-w-xl w-full rounded-[36px] shadow-2xl overflow-hidden border border-white/40">
-        <!-- Top Urgency Banner -->
-        <div class="bg-gradient-to-r from-red-600 to-rose-600 text-white text-center py-2.5 px-4 text-xs font-black uppercase tracking-wider blink-text flex items-center justify-center gap-2 shadow-inner">
-            <i class="ph-fill ph-fire text-base"></i> DİKKAT: Yüksek Nitelikli Aday Aranıyor
+    <!-- Top Header -->
+    <header class="bg-white border-b border-slate-200 py-3.5 px-4 md:px-10 sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-brand-dark text-white p-2 rounded-lg">
+                    <i class="ph ph-briefcase text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-base md:text-lg text-brand-dark block leading-tight">Myanmar Digital Career</span>
+                    <span class="text-xs text-slate-500">အဝေးမှ ဒစ်ဂျစ်တယ် လုပ်ငန်းအခွင့်အလမ်း</span>
+                </div>
+            </div>
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                <i class="ph-fill ph-check-circle"></i> လျှောက်လွှာလက်ခံနေပါသည်
+            </span>
         </div>
+    </header>
 
-        <!-- Header Section -->
-        <div class="bg-brand-dark text-white p-7 md:p-9 text-center relative overflow-hidden">
-            <div class="absolute -right-10 -top-10 w-40 h-40 bg-sky-500/10 rounded-full blur-2xl"></div>
-            <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-blue-600/10 rounded-full blur-2xl"></div>
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500"></div>
-            
-            <div class="inline-flex items-center justify-center bg-white/10 p-4 rounded-2xl mb-4 backdrop-blur-md shadow-inner border border-white/10">
-                <i class="ph-fill ph-briefcase text-4xl text-sky-400"></i>
-            </div>
-            <h1 class="text-2xl md:text-3xl font-black tracking-tight mb-2">Ön Eleme Testi</h1>
-            <p class="text-slate-300 text-xs md:text-sm font-medium leading-relaxed max-w-md mx-auto">
-                Bu pozisyon yüksek ciddiyet gerektirir. Lütfen aşağıdaki kriterleri dikkatlice okuyup yanıtlayın.
-            </p>
-        </div>
+    <!-- Main Container -->
+    <main class="flex-grow flex flex-col items-center justify-center w-full max-w-4xl mx-auto px-4 py-8 md:py-12">
 
-        <!-- Body Content -->
-        <div class="p-6 md:p-9">
-            <!-- STEP 1: Intro -->
-            <div id="step-1" class="fade-in text-center">
-                <div class="bg-sky-50/80 border border-sky-100 text-slate-700 p-4 rounded-2xl mb-6 text-sm text-left space-y-2 shadow-sm">
-                    <div class="flex items-center gap-2 text-brand font-bold">
-                        <i class="ph-fill ph-shield-check text-xl"></i> Ön Eleme Süreci
-                    </div>
-                    <p class="text-slate-600 text-xs leading-relaxed">Sadece tüm şartları eksiksiz kabul eden ve mülakatı geçen adayların başvurusu onaylanacaktır. Yetersiz başvurular sistem tarafından otomatik reddedilir.</p>
-                </div>
-                <button onclick="startQuiz()" class="w-full bg-brand-dark hover:bg-slate-800 text-white font-black py-4 px-6 rounded-2xl transition-all shadow-xl text-base md:text-lg flex items-center justify-center gap-3 active:scale-95">
-                    Ön Elemeyi Başlat <i class="ph-bold ph-arrow-right text-sky-400"></i>
-                </button>
-            </div>
-
-            <!-- STEP 2: Question 1 -->
-            <div id="step-2" class="step-hidden fade-in">
-                <div class="flex justify-between items-center mb-3 text-xs font-black text-slate-400 uppercase tracking-widest">
-                    <span>Soru 1 / 4</span><span class="text-brand font-bold">25%</span>
-                </div>
-                <div class="w-full bg-slate-100 rounded-full h-2 mb-6 overflow-hidden"><div class="bg-brand h-2 rounded-full transition-all duration-500" style="width: 25%"></div></div>
-                <h2 class="text-lg md:text-xl font-bold text-slate-800 mb-5 leading-snug">Bu görev, gün içinde kesintisiz odaklanma ve minimum 3-4 saat aktif katılım gerektirir. Zaman planlamanız buna uygun mu?</h2>
-                <div class="space-y-3">
-                    <button onclick="nextStep(2)" class="quiz-option w-full text-left p-4 rounded-xl border-2 border-slate-200 font-bold text-slate-700 text-sm md:text-base flex items-center justify-between">
-                        <span>✅ Evet, günlük düzenli vaktim var.</span> <i class="ph-bold ph-caret-right text-slate-400"></i>
-                    </button>
-                    <button onclick="rejectUser()" class="quiz-option w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:bg-red-50 hover:border-red-300 font-bold text-slate-700 text-sm md:text-base flex items-center justify-between">
-                        <span>❌ Hayır, sadece boş vakitlerimde bakabilirim.</span> <i class="ph-bold ph-x text-red-400"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- STEP 3: Question 2 -->
-            <div id="step-3" class="step-hidden fade-in">
-                <div class="flex justify-between items-center mb-3 text-xs font-black text-slate-400 uppercase tracking-widest">
-                    <span>Soru 2 / 4</span><span class="text-brand font-bold">50%</span>
-                </div>
-                <div class="w-full bg-slate-100 rounded-full h-2 mb-6 overflow-hidden"><div class="bg-brand h-2 rounded-full transition-all duration-500" style="width: 50%"></div></div>
-                <h2 class="text-lg md:text-xl font-bold text-slate-800 mb-5 leading-snug">Görev süresince size verilecek yazılı talimatları eksiksiz okuyup, harfiyen uygulama disiplinine sahip misiniz?</h2>
-                <div class="space-y-3">
-                    <button onclick="nextStep(3)" class="quiz-option w-full text-left p-4 rounded-xl border-2 border-slate-200 font-bold text-slate-700 text-sm md:text-base flex items-center justify-between">
-                        <span>📋 Kesinlikle, talimatlara uyarım.</span> <i class="ph-bold ph-caret-right text-slate-400"></i>
-                    </button>
-                    <button onclick="rejectUser()" class="quiz-option w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:bg-red-50 hover:border-red-300 font-bold text-slate-700 text-sm md:text-base flex items-center justify-between">
-                        <span>❌ Kendi bildiğim yöntemleri tercih ederim.</span> <i class="ph-bold ph-x text-red-400"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- STEP 4: Question 3 -->
-            <div id="step-4" class="step-hidden fade-in">
-                <div class="flex justify-between items-center mb-3 text-xs font-black text-slate-400 uppercase tracking-widest">
-                    <span>Soru 3 / 4</span><span class="text-brand font-bold">75%</span>
-                </div>
-                <div class="w-full bg-slate-100 rounded-full h-2 mb-6 overflow-hidden"><div class="bg-brand h-2 rounded-full transition-all duration-500" style="width: 75%"></div></div>
-                <h2 class="text-lg md:text-xl font-bold text-slate-800 mb-5 leading-snug">Çalışma sistemimiz tamamen akıllı telefon ve internet altyapısına dayanmaktadır. Mevcut donanımınız yeterli mi?</h2>
-                <div class="space-y-3">
-                    <button onclick="nextStep(4)" class="quiz-option w-full text-left p-4 rounded-xl border-2 border-slate-200 font-bold text-slate-700 text-sm md:text-base flex items-center justify-between">
-                        <span>📱 Evet, kesintisiz bağlantım ve cihazım var.</span> <i class="ph-bold ph-caret-right text-slate-400"></i>
-                    </button>
-                    <button onclick="rejectUser()" class="quiz-option w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:bg-red-50 hover:border-red-300 font-bold text-slate-700 text-sm md:text-base flex items-center justify-between">
-                        <span>❌ İnternet veya cihaz problemim var.</span> <i class="ph-bold ph-x text-red-400"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- STEP 5: Question 4 -->
-            <div id="step-5" class="step-hidden fade-in">
-                <div class="flex justify-between items-center mb-3 text-xs font-black text-slate-400 uppercase tracking-widest">
-                    <span>Soru 4 / 4</span><span class="text-brand font-bold">100%</span>
-                </div>
-                <div class="w-full bg-slate-100 rounded-full h-2 mb-6 overflow-hidden"><div class="bg-brand h-2 rounded-full transition-all duration-500" style="width: 100%"></div></div>
-                <h2 class="text-lg md:text-xl font-bold text-slate-800 mb-5 leading-snug">Testi geçerseniz Telegram üzerinden mülakatınız başlayacaktır. Anında yanıt verip iletişime geçecek misiniz?</h2>
-                <div class="space-y-3">
-                    <button onclick="goToContact()" class="quiz-option w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-brand hover:bg-brand-light font-bold text-slate-700 text-sm md:text-base flex justify-between items-center">
-                        <span>Evet, şu an hazırım.</span> <i class="ph-bold ph-check-circle text-2xl text-sky-500"></i>
-                    </button>
-                    <button onclick="rejectUser()" class="quiz-option w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:bg-red-50 hover:border-red-300 font-bold text-slate-700 text-sm md:text-base flex items-center justify-between">
-                        <span>Şu an müsait değilim.</span> <i class="ph-bold ph-x text-red-400"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- STEP 6: Instant Redirect Form -->
-            <div id="step-6" class="step-hidden fade-in">
-                <div class="inline-flex items-center justify-center bg-sky-100 text-brand p-4 rounded-full mb-4 shadow-sm">
-                    <i class="ph-fill ph-phone-call text-4xl"></i>
-                </div>
-                <h2 class="text-lg md:text-xl font-bold text-slate-800 mb-3">Mülakat Kaydı İçin Numaranız:</h2>
-                <p class="text-xs text-slate-500 mb-5 leading-relaxed">Sizi Telegram sistemine aktarabilmemiz için aktif kullandığınız cep telefonu numaranızı başında sıfır olmadan (5XX XXX XX XX) giriniz.</p>
-                
-                <div class="relative">
-                    <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">+90</span>
-                    <input type="tel" id="user-phone" maxlength="10" class="w-full pl-12 p-4 border-2 border-slate-200 rounded-xl text-slate-800 font-black tracking-widest mb-2 text-lg" placeholder="5XX XXX XX XX">
-                </div>
-                <p id="phone-error" class="text-red-500 text-xs font-bold hidden mb-4"><i class="ph-fill ph-warning"></i> Geçerli bir numara giriniz (5 ile başlamalı ve 10 haneli olmalı).</p>
-                
-                <button id="submit-btn" onclick="validateAndRedirect()" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-4 px-3 rounded-xl mt-4 flex justify-center items-center gap-2 shadow-lg transition-all active:scale-95 text-sm md:text-base text-center leading-snug">
-                    Numarayı Onayla ve İşe Alım Yöneticisine Bağlan <i class="ph-bold ph-telegram-logo text-xl"></i>
-                </button>
-            </div>
-
-            <!-- REJECTION -->
-            <div id="step-reject" class="step-hidden fade-in text-center py-6">
-                <div class="inline-flex items-center justify-center bg-red-100 text-red-600 p-4 rounded-full mb-3 shadow-sm">
-                    <i class="ph-fill ph-x-circle text-5xl"></i>
-                </div>
-                <h2 class="text-xl font-bold text-slate-800 mb-2">Kriterler Karşılanmadı</h2>
-                <p class="text-slate-600 text-sm leading-relaxed max-w-sm mx-auto">
-                    Mevcut profesyonel kadromuz için aradığımız kriterleri sağlamıyorsunuz. İlginiz için teşekkür ederiz.
+        <!-- Screening Card -->
+        <div id="screening-card" class="w-full max-w-xl bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden fade-in">
+            <!-- Top Banner -->
+            <div class="bg-brand-dark text-white px-6 py-5">
+                <p class="text-xs uppercase tracking-wider text-blue-300 font-semibold mb-1">
+                    အွန်လိုင်းအလုပ်အကိုင် အကြိုစိစစ်ခြင်း
+                </p>
+                <h1 class="text-xl md:text-2xl font-bold leading-snug">
+                    အိမ်မှနေ၍ လုပ်ကိုင်နိုင်သော ဒစ်ဂျစ်တယ် လုပ်ငန်းအစီအစဉ်
+                </h1>
+                <p class="text-sm text-slate-300 mt-1.5">
+                    သင့်ဖုန်း သို့မဟုတ် ကွန်ပျူတာနှင့် အင်တာနက်ရှိရုံဖြင့် လုပ်ကိုင်နိုင်သော လုပ်ငန်းဆိုင်ရာ မေးခွန်းများကို ဖြေဆိုပါ။
                 </p>
             </div>
 
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-200 h-2">
+                <div id="progress-bar" class="bg-brand h-2 transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <!-- Step 0: Intro -->
+            <div id="step-intro" class="p-6 md:p-8 space-y-5">
+                <div class="bg-brand-light border border-blue-100 rounded-xl p-4 text-sm text-slate-700 space-y-2">
+                    <p class="font-semibold text-brand-dark flex items-center gap-2">
+                        <i class="ph-fill ph-info text-brand text-lg"></i>
+                        လျှောက်ထားမှု လုပ်ငန်းစဉ်
+                    </p>
+                    <p>
+                        အောက်ပါ အကြိုမေးခွန်းများကို မှန်ကန်စွာ ဖြေဆိုပြီး သတ်မှတ်ချက်နှင့် ကိုက်ညီပါက ဆက်သွယ်ရန် ဖုန်းနံပါတ် ထည့်သွင်းနိုင်ပါသည်။
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <p class="font-semibold text-slate-800 mb-0.5">၁။ ဒေတာထည့်သွင်းခြင်း</p>
+                        <p>အချက်အလက်များကို စနစ်တကျ မှတ်တမ်းတင်ခြင်း။</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <p class="font-semibold text-slate-800 mb-0.5">၂။ အကြောင်းအရာ စီမံခြင်း</p>
+                        <p>ပို့စ်နှင့် သတင်းအချက်အလက်များ စီစဉ်ခြင်း။</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <p class="font-semibold text-slate-800 mb-0.5">၃။ ဝန်ဆောင်မှု ပံ့ပိုးခြင်း</p>
+                        <p>မေးမြန်းသူများကို ယဉ်ကျေးစွာ ဖြေကြားခြင်း။</p>
+                    </div>
+                </div>
+
+                <button type="button" onclick="startQuiz()" class="w-full bg-brand hover:bg-brand-accent text-white font-semibold py-3.5 px-6 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                    <span>အကြိုစိစစ်ခြင်း စတင်ရန်</span>
+                    <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Step 1..N: Questions Container -->
+            <div id="step-question" class="p-6 md:p-8 hidden space-y-5">
+                <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+                    <span id="question-counter">မေးခွန်း ၁ / ၄</span>
+                    <span id="question-percent">၂၅%</span>
+                </div>
+
+                <h2 id="question-text" class="text-lg font-bold text-brand-dark leading-relaxed"></h2>
+
+                <div id="question-options" class="space-y-3"></div>
+            </div>
+
+            <!-- Step: Contact Form -->
+            <div id="step-form" class="p-6 md:p-8 hidden space-y-5">
+                <div>
+                    <span class="text-xs font-semibold text-brand uppercase">နောက်ဆုံးအဆင့်</span>
+                    <h2 class="text-xl font-bold text-brand-dark mt-1">ဆက်သွယ်ရန် အချက်အလက် ဖြည့်သွင်းပါ</h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        လုပ်ငန်းအသေးစိတ် ရှင်းလင်းချက်အတွက် သင်အသုံးပြုနေသော ဖုန်းနံပါတ်ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။
+                    </p>
+                </div>
+
+                <form id="application-form" onsubmit="submitApplication(event)" class="space-y-4">
+                    <div>
+                        <label for="applicant-name" class="block text-sm font-medium text-slate-700 mb-1">
+                            အမည်အပြည့်အစုံ
+                        </label>
+                        <input type="text" id="applicant-name" required placeholder="ဥပမာ - ကိုအောင်ကျော်"
+                               class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand text-sm">
+                    </div>
+
+                    <div>
+                        <label for="applicant-phone" class="block text-sm font-medium text-slate-700 mb-1">
+                            မိုဘိုင်းဖုန်းနံပါတ် (+95)
+                        </label>
+                        <div class="flex">
+                            <span class="inline-flex items-center px-3.5 bg-slate-100 border border-r-0 border-slate-300 rounded-l-xl text-sm font-medium text-slate-700">
+                                +95
+                            </span>
+                            <input type="tel" id="applicant-phone" required placeholder="9781234567"
+                                   class="w-full px-4 py-2.5 border border-slate-300 rounded-r-xl focus:outline-none focus:ring-2 focus:ring-brand text-sm">
+                        </div>
+                        <p id="phone-error" class="text-xs text-red-600 mt-1 hidden">
+                            ကျေးဇူးပြု၍ မှန်ကန်သော မြန်မာမိုဘိုင်းဖုန်းနံပါတ် ရိုက်ထည့်ပါ (ဥပမာ - 9781234567)။
+                        </p>
+                    </div>
+
+                    <label class="flex items-start gap-2.5 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer">
+                        <input type="checkbox" id="consent-check" required class="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand">
+                        <span>
+                            ကျွန်ုပ်၏ အမည်နှင့် ဖုန်းနံပါတ်ကို ဤလုပ်ငန်းအခွင့်အလမ်းနှင့် ပတ်သက်၍ ပြန်လည်ဆက်သွယ်ရန် အသုံးပြုခွင့် ပြုပါသည်။
+                        </span>
+                    </label>
+
+                    <button type="submit" class="w-full bg-brand hover:bg-brand-accent text-white font-semibold py-3.5 px-6 rounded-xl transition shadow-sm">
+                        လျှောက်လွှာ ပေးပို့မည်
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step: Success -->
+            <div id="step-success" class="p-6 md:p-8 hidden text-center space-y-4">
+                <div class="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+                    <i class="ph-fill ph-check-circle"></i>
+                </div>
+                <h2 class="text-xl font-bold text-brand-dark">လျှောက်လွှာ လက်ခံရရှိပါပြီ</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    ကျေးဇူးတင်ပါသည် <span id="confirmed-name" class="font-semibold text-slate-800"></span>။
+                    သင့်အချက်အလက်များကို မှတ်တမ်းတင်ပြီးဖြစ်၍ သက်ဆိုင်ရာ တာဝန်ခံဘက်မှ သင့်ဖုန်းနံပါတ် (<span id="confirmed-phone" class="font-semibold text-slate-800"></span>) သို့ အမြန်ဆုံး ဆက်သွယ်ပေးပါမည်။
+                </p>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-500">
+                    လျှောက်လွှာအမှတ် - <span id="reference-code" class="font-mono font-semibold text-slate-700"></span>
+                </div>
+                <button type="button" onclick="resetQuiz()" class="text-sm font-medium text-brand hover:underline pt-2">
+                    မူလစာမျက်နှာသို့ ပြန်သွားရန်
+                </button>
+            </div>
+
+            <!-- Step: Rejected / Not Qualified -->
+            <div id="step-rejected" class="p-6 md:p-8 hidden text-center space-y-4">
+                <div class="w-14 h-14 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+                    <i class="ph-fill ph-warning-circle"></i>
+                </div>
+                <h2 class="text-xl font-bold text-brand-dark">လက်ရှိအခြေအနေနှင့် မကိုက်ညီပါ</h2>
+                <p id="reject-reason" class="text-sm text-slate-600 leading-relaxed">
+                    ယခုအစီအစဉ်အတွက် သတ်မှတ်ထားသော အခြေအနေများနှင့် ကိုက်ညီမှု မရှိသေးသောကြောင့် လျှောက်လွှာကို ဆက်လက်မတင်သွင်းနိုင်ပါ။
+                </p>
+                <button type="button" onclick="resetQuiz()" class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium py-2.5 px-5 rounded-xl transition">
+                    ပြန်လည်စတင်ရန်
+                </button>
+            </div>
         </div>
-    </div>
+
+        <!-- Privacy Note -->
+        <p class="text-xs text-slate-500 mt-6 flex items-center gap-1.5 text-center">
+            <i class="ph-fill ph-lock-key"></i>
+            <span>လျှောက်ထားသူ၏ ကိုယ်ရေးအချက်အလက်များကို လျှို့ဝှက်ထိန်းသိမ်းထားပါသည်။</span>
+        </p>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>&copy; 2026 Myanmar Digital Career. All rights reserved.</span>
+            <span>အဝေးမှ လုပ်ကိုင်နိုင်သော လုပ်ငန်းအစီအစဉ်</span>
+        </div>
+    </footer>
 
     <script>
-        const BOT_USERNAME = "Turkey_customer_support_bot"; 
-        let cachedIp = "";
+        const MIN_AGE = 20;
 
-        // Background IP fetch starts as soon as page loads
-        window.addEventListener('DOMContentLoaded', () => {
-            fetch('https://api.ipify.org?format=json')
-                .then(res => res.json())
-                .then(data => { if(data && data.ip) { cachedIp = data.ip; } })
-                .catch(e => { cachedIp = "unknown"; });
-        });
-
-        function fireMetaPixel(eventName) {
-            try {
-                if (window.fbq && typeof window.fbq === 'function') {
-                    window.fbq('track', eventName);
-                }
-            } catch (error) {
-                console.log("Pixel blocked");
+        const questions = [
+            {
+                text: "၁။ သင့်အသက်အပိုင်းအခြားကို ရွေးချယ်ပါ။",
+                options: [
+                    { label: "၁၉ နှစ်နှင့်အောက်", value: "under_20", qualify: false },
+                    { label: "၂၀ မှ ၂၄ နှစ်ကြား", value: "20_24", qualify: true },
+                    { label: "၂၅ မှ ၃၄ နှစ်ကြား", value: "25_34", qualify: true },
+                    { label: "၃၅ နှစ်နှင့်အထက်", value: "35_plus", qualify: true }
+                ]
+            },
+            {
+                text: "၂။ နေ့စဉ် အနည်းဆုံး ၃ နာရီမှ ၄ နာရီအထိ အချိန်ပေး၍ စနစ်တကျ လုပ်ကိုင်နိုင်ပါသလား။",
+                options: [
+                    { label: "ဟုတ်ကဲ့၊ နေ့စဉ် အချိန်ပေး လုပ်ကိုင်နိုင်ပါသည်", value: "yes_time", qualify: true },
+                    { label: "အားလပ်ချိန်ရမှသာ တစ်ခါတစ်ရံ ကြည့်နိုင်ပါမည်", value: "occasional", qualify: false }
+                ]
+            },
+            {
+                text: "၃။ လုပ်ငန်းလမ်းညွှန်ချက်များကို သေချာဖတ်ရှုပြီး စည်းကမ်းအတိုင်း လိုက်နာဆောင်ရွက်နိုင်ပါသလား။",
+                options: [
+                    { label: "ဟုတ်ကဲ့၊ ညွှန်ကြားချက်အတိုင်း တိကျစွာ လိုက်နာပါမည်", value: "yes_rules", qualify: true },
+                    { label: "မိမိအဆင်ပြေသလိုသာ လုပ်ကိုင်လိုပါသည်", value: "no_rules", qualify: false }
+                ]
+            },
+            {
+                text: "၄။ အင်တာနက်ချိတ်ဆက်မှု ကောင်းမွန်သော စမတ်ဖုန်း သို့မဟုတ် ကွန်ပျူတာ ရှိပါသလား။",
+                options: [
+                    { label: "ဟုတ်ကဲ့၊ အဆင်သင့် ရှိပါသည်", value: "yes_device", qualify: true },
+                    { label: "မရှိသေးပါ / အခက်အခဲ ရှိပါသည်", value: "no_device", qualify: false }
+                ]
             }
+        ];
+
+        let currentIndex = 0;
+        let answers = {};
+
+        function updateProgress(percent) {
+            document.getElementById("progress-bar").style.width = `${percent}%`;
+        }
+
+        function hideAllSteps() {
+            ["step-intro", "step-question", "step-form", "step-success", "step-rejected"].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+            });
         }
 
         function startQuiz() {
-            fireMetaPixel('InitiateCheckout');
-            document.getElementById('step-1').classList.add('step-hidden');
-            document.getElementById('step-2').classList.remove('step-hidden');
+            currentIndex = 0;
+            answers = {};
+            renderQuestion();
         }
 
-        function nextStep(current) {
-            document.getElementById('step-' + current).classList.add('step-hidden');
-            document.getElementById('step-' + (current + 1)).classList.remove('step-hidden');
+        function renderQuestion() {
+            hideAllSteps();
+            const q = questions[currentIndex];
+            const total = questions.length;
+            const percent = Math.round(((currentIndex + 1) / total) * 80);
+
+            document.getElementById("step-question").classList.remove("hidden");
+            document.getElementById("question-counter").textContent = `မေးခွန်း ${currentIndex + 1} / ${total}`;
+            document.getElementById("question-percent").textContent = `${percent}%`;
+            document.getElementById("question-text").textContent = q.text;
+            updateProgress(percent);
+
+            const optionsContainer = document.getElementById("question-options");
+            optionsContainer.innerHTML = "";
+
+            q.options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "w-full text-left px-4 py-3.5 rounded-xl border border-slate-300 hover:border-brand hover:bg-brand-light text-sm font-medium text-slate-800 transition";
+                btn.textContent = opt.label;
+                btn.onclick = () => selectOption(q.text, opt);
+                optionsContainer.appendChild(btn);
+            });
         }
 
-        function rejectUser() {
-            const steps = document.querySelectorAll('[id^="step-"]');
-            steps.forEach(step => step.classList.add('step-hidden'));
-            document.getElementById('step-reject').classList.remove('step-hidden');
-        }
-
-        function goToContact() {
-            document.getElementById('step-5').classList.add('step-hidden');
-            document.getElementById('step-6').classList.remove('step-hidden');
-        }
-
-        // ONE-CLICK INSTANT VALIDATION AND REDIRECT
-        function validateAndRedirect() {
-            const phoneInput = document.getElementById('user-phone');
-            const errorMsg = document.getElementById('phone-error');
-            const submitBtn = document.getElementById('submit-btn');
-            
-            const phoneValue = phoneInput.value.replace(/\D/g, ''); 
-            
-            // Check if it's a valid 10-digit Turkish number starting with 5
-            if(!/^5\d{9}$/.test(phoneValue)) {
-                errorMsg.classList.remove('hidden');
-                phoneInput.classList.add('border-red-400');
-            } else {
-                errorMsg.classList.add('hidden');
-                
-                // 1. Immediately change button appearance to indicate action
-                submitBtn.innerHTML = '<i class="ph-bold ph-spinner animate-spin text-xl"></i> Aktarılıyor...';
-                submitBtn.style.opacity = '0.8';
-                submitBtn.style.pointerEvents = 'none';
-                
-                // 2. Fire both pixels instantly
-                fireMetaPixel('CompleteRegistration'); 
-                fireMetaPixel('Contact');
-                
-                // 3. Construct URL and redirect instantly (zero delay)
-                let safeIp = (cachedIp || "unknown").replace(/\./g, "-"); 
-                let telegramUrl = "https://t.me/" + BOT_USERNAME + "?start=ip_" + safeIp;
-                window.location.assign(telegramUrl);
+        function selectOption(questionText, option) {
+            if (!option.qualify) {
+                showRejected();
+                return;
             }
+
+            answers[questionText] = option.value;
+            currentIndex++;
+
+            if (currentIndex < questions.length) {
+                renderQuestion();
+            } else {
+                hideAllSteps();
+                updateProgress(90);
+                document.getElementById("step-form").classList.remove("hidden");
+            }
+        }
+
+        function showRejected() {
+            hideAllSteps();
+            updateProgress(100);
+            document.getElementById("step-rejected").classList.remove("hidden");
+        }
+
+        function normalizeMyanmarPhone(raw) {
+            let digits = raw.replace(/\D/g, "");
+            if (digits.startsWith("959")) {
+                digits = digits.slice(2); // becomes 9xxxxxxxx
+            } else if (digits.startsWith("09")) {
+                digits = digits.slice(1); // becomes 9xxxxxxxx
+            }
+            if (!/^9\d{7,9}$/.test(digits)) {
+                return null;
+            }
+            if (/^(\d)\1+$/.test(digits)) {
+                return null;
+            }
+            return "+95" + digits;
+        }
+
+        function submitApplication(event) {
+            event.preventDefault();
+
+            const nameInput = document.getElementById("applicant-name").value.trim();
+            const phoneRaw = document.getElementById("applicant-phone").value.trim();
+            const errorEl = document.getElementById("phone-error");
+
+            const formattedPhone = normalizeMyanmarPhone(phoneRaw);
+            if (!nameInput || !formattedPhone) {
+                errorEl.classList.remove("hidden");
+                return;
+            }
+
+            errorEl.classList.add("hidden");
+
+            const refCode = "MM-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+            document.getElementById("confirmed-name").textContent = nameInput;
+            document.getElementById("confirmed-phone").textContent = formattedPhone;
+            document.getElementById("reference-code").textContent = refCode;
+
+            hideAllSteps();
+            updateProgress(100);
+            document.getElementById("step-success").classList.remove("hidden");
+        }
+
+        function resetQuiz() {
+            document.getElementById("application-form").reset();
+            document.getElementById("phone-error").classList.add("hidden");
+            updateProgress(0);
+            hideAllSteps();
+            document.getElementById("step-intro").classList.remove("hidden");
         }
     </script>
 </body>
