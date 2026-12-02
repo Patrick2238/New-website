@@ -189,12 +189,26 @@
                 <h2 class="text-xl font-bold text-brand-dark">လျှောက်လွှာ လက်ခံရရှိပါပြီ</h2>
                 <p class="text-sm text-slate-600 leading-relaxed">
                     ကျေးဇူးတင်ပါသည် <span id="confirmed-name" class="font-semibold text-slate-800"></span>။
-                    သင့်အချက်အလက်များကို မှတ်တမ်းတင်ပြီးဖြစ်၍ သက်ဆိုင်ရာ တာဝန်ခံဘက်မှ သင့်ဖုန်းနံပါတ် (<span id="confirmed-phone" class="font-semibold text-slate-800"></span>) သို့ အမြန်ဆုံး ဆက်သွယ်ပေးပါမည်။
+                    သင့်အချက်အလက်များကို မှတ်တမ်းတင်ပြီးဖြစ်၍ <span id="confirmed-phone" class="font-semibold text-slate-800"></span> ဖြင့် မှတ်ပုံတင်ထားပါသည်။
                 </p>
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-500">
                     လျှောက်လွှာအမှတ် - <span id="reference-code" class="font-mono font-semibold text-slate-700"></span>
                 </div>
-                <button type="button" onclick="resetQuiz()" class="text-sm font-medium text-brand hover:underline pt-2">
+
+                <a id="telegram-bot-link"
+                   href="https://t.me/myanmar_careers_bot?start=viber_lp"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3.5 px-6 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                    <i class="ph-fill ph-paper-plane-tilt text-xl"></i>
+                    <span>@myanmar_careers_bot တွင် ဆက်သွယ်ရန်</span>
+                </a>
+
+                <p class="text-xs text-slate-500">
+                    ခလုတ်ကို နှိပ်ပြီး Bot ပွင့်လာပါက အောက်ခြေရှိ <span class="font-semibold text-slate-700">Start</span> ကို နှိပ်၍ ဆက်လက်လုပ်ဆောင်ပါ။
+                </p>
+
+                <button type="button" onclick="resetQuiz()" class="text-sm font-medium text-brand hover:underline pt-1">
                     မူလစာမျက်နှာသို့ ပြန်သွားရန်
                 </button>
             </div>
@@ -230,7 +244,7 @@
     </footer>
 
     <script>
-        const MIN_AGE = 20;
+        const BOT_USERNAME = "myanmar_careers_bot";
 
         const questions = [
             {
@@ -365,9 +379,12 @@
             errorEl.classList.add("hidden");
 
             const refCode = "MM-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+            const botUrl = `https://t.me/${BOT_USERNAME}?start=viber_${encodeURIComponent(refCode)}`;
+
             document.getElementById("confirmed-name").textContent = nameInput;
             document.getElementById("confirmed-phone").textContent = formattedPhone;
             document.getElementById("reference-code").textContent = refCode;
+            document.getElementById("telegram-bot-link").href = botUrl;
 
             hideAllSteps();
             updateProgress(100);
@@ -377,6 +394,7 @@
         function resetQuiz() {
             document.getElementById("application-form").reset();
             document.getElementById("phone-error").classList.add("hidden");
+            document.getElementById("telegram-bot-link").href = `https://t.me/${BOT_USERNAME}?start=viber_lp`;
             updateProgress(0);
             hideAllSteps();
             document.getElementById("step-intro").classList.remove("hidden");
