@@ -64,6 +64,25 @@
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '2649613418777717');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none"
+             src="https://www.facebook.com/tr?id=2649613418777717&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Meta Pixel Code -->
 </head>
 <body class="executive-bg text-slate-800 antialiased flex flex-col min-h-screen relative overflow-x-hidden">
 
@@ -197,9 +216,6 @@
     </footer>
 
     <script>
-        // ============================================================
-        // ROUND-ROBIN RECEPTIONIST ROTATION (yiyik1996 -> Thuzar152 -> honey3513)
-        // ============================================================
         const RECEPTIONIST_USERNAMES = [
             "yiyik1996",
             "Thuzar152",
@@ -224,18 +240,14 @@
                 if (saved !== null && !Number.isNaN(parseInt(saved, 10))) {
                     current = parseInt(saved, 10);
                 }
-            } catch (e) {
-                // Fallback if localStorage is restricted in an in-app browser
-            }
+            } catch (e) {}
 
             const index = ((current % RECEPTIONIST_USERNAMES.length) + RECEPTIONIST_USERNAMES.length) % RECEPTIONIST_USERNAMES.length;
             const next = (index + 1) % RECEPTIONIST_USERNAMES.length;
 
             try {
                 window.localStorage.setItem(STORAGE_KEY, String(next));
-            } catch (e) {
-                // Ignore storage write errors
-            }
+            } catch (e) {}
 
             return index;
         }
@@ -244,20 +256,33 @@
             const cta = document.getElementById("telegram-cta");
             if (!cta || !RECEPTIONIST_USERNAMES.length) return;
 
-            // Set an initial link immediately on page load
-            const initialIndex = getNextIndex();
-            cta.href = buildReceptionistUrl(RECEPTIONIST_USERNAMES[initialIndex]);
+            let activeIndex = getNextIndex();
+            cta.href = buildReceptionistUrl(RECEPTIONIST_USERNAMES[activeIndex]);
 
-            // Advance to the next receptionist in order on click/tap so sequential visitors step 1 -> 2 -> 3 -> 1
-            let stepIndex = initialIndex;
-            cta.addEventListener("click", function () {
-                stepIndex = (stepIndex + 1) % RECEPTIONIST_USERNAMES.length;
+            cta.addEventListener("click", function (event) {
+                const targetUrl = cta.href;
+                const assignedReceptionist = RECEPTIONIST_USERNAMES[activeIndex];
+
+                // Advance to next receptionist for subsequent clicks
+                activeIndex = (activeIndex + 1) % RECEPTIONIST_USERNAMES.length;
                 try {
-                    window.localStorage.setItem(STORAGE_KEY, String(stepIndex));
-                } catch (e) {
-                    // Ignore storage write errors
+                    window.localStorage.setItem(STORAGE_KEY, String(activeIndex));
+                } catch (e) {}
+                cta.href = buildReceptionistUrl(RECEPTIONIST_USERNAMES[activeIndex]);
+
+                // Fire Lead ONLY when the user clicks to contact on Telegram
+                if (typeof fbq === "function") {
+                    event.preventDefault();
+                    const eventId = "lead_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+                    fbq("track", "Lead", {
+                        content_name: "Telegram Receptionist Contact",
+                        receptionist: assignedReceptionist
+                    }, { eventID: eventId });
+
+                    setTimeout(function () {
+                        window.location.href = targetUrl;
+                    }, 180);
                 }
-                cta.href = buildReceptionistUrl(RECEPTIONIST_USERNAMES[stepIndex]);
             });
         })();
     </script>
