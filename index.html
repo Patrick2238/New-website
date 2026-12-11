@@ -99,7 +99,7 @@
 
         <!-- Main Card -->
         <div class="w-full max-w-xl bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl shadow-black/50 border border-white/20 overflow-hidden fade-in">
-            <!-- Header Banner + Single Clear Telegram Button -->
+            <!-- Header Banner + Single Direct Receptionist Telegram Button -->
             <div class="relative bg-gradient-to-br from-[#081938] via-[#0e2a5c] to-[#091c3d] text-white px-5 sm:px-6 py-5 sm:py-6 overflow-hidden">
                 <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-500 via-amber-400 to-blue-500"></div>
 
@@ -112,19 +112,19 @@
                     Myanmar Career Hub အွန်လိုင်းအလုပ်ခေါ်ယူမှု
                 </h1>
                 <p class="text-xs sm:text-sm text-blue-100/85 mt-1.5 leading-relaxed">
-                    Social Media Manager နှင့် Marketing Manager ရာထူးများအတွက် အောက်ပါ Telegram ခလုတ်မှတစ်ဆင့် တိုက်ရိုက်လျှောက်ထားနိုင်ပါသည်။
+                    Social Media Manager နှင့် Marketing Manager ရာထူးများအတွက် အောက်ပါ Telegram ခလုတ်မှတစ်ဆင့် တာဝန်ခံထံ တိုက်ရိုက်ဆက်သွယ် လျှောက်ထားနိုင်ပါသည်။
                 </p>
 
                 <!-- Single Primary Telegram CTA -->
                 <div class="mt-4 space-y-2">
                     <a id="telegram-cta"
-                       href="https://t.me/myanmar_careers_bot?start=facebook"
+                       href="https://t.me/yiyik1996"
                        class="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold py-3.5 px-5 rounded-xl transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-sky-950/50 border border-white/15 text-sm sm:text-base whitespace-nowrap">
                         <i class="ph-fill ph-paper-plane-tilt text-lg shrink-0"></i>
-                        <span>Telegram မှတစ်ဆင့် လျှောက်ထားရန်</span>
+                        <span>Telegram မှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်ရန်</span>
                     </a>
                     <p class="text-[11px] sm:text-xs text-center text-blue-100/80">
-                        <span class="font-semibold text-white">@myanmar_careers_bot</span> ပွင့်လာပါက <span class="font-semibold text-amber-300">Start</span> ကို နှိပ်ပါ။
+                        ခလုတ်ကို နှိပ်ပြီး တာဝန်ခံ၏ Telegram ChatBox သို့ တိုက်ရိုက်မက်ဆေ့ချ် ပေးပို့ပါ။
                     </p>
                 </div>
             </div>
@@ -197,20 +197,68 @@
     </footer>
 
     <script>
-        const TELEGRAM_CONFIG = {
-            username: "myanmar_careers_bot",
-            defaultStartParam: "facebook"
-        };
+        // ============================================================
+        // ROUND-ROBIN RECEPTIONIST ROTATION (yiyik1996 -> Thuzar152 -> honey3513)
+        // ============================================================
+        const RECEPTIONIST_USERNAMES = [
+            "yiyik1996",
+            "Thuzar152",
+            "honey3513"
+        ];
+
+        const PREFILL_MESSAGE = "မင်္ဂလာပါ! Myanmar Career Hub မှ အလုပ်လျှောက်ထားလိုပါသည်။";
+        const STORAGE_KEY = "mch_receptionist_rr_index";
+
+        function buildReceptionistUrl(username) {
+            const clean = String(username || "").replace(/^@+/, "").trim();
+            const base = `https://t.me/${clean}`;
+            return PREFILL_MESSAGE
+                ? `${base}?text=${encodeURIComponent(PREFILL_MESSAGE)}`
+                : base;
+        }
+
+        function getNextIndex() {
+            let current = 0;
+            try {
+                const saved = window.localStorage.getItem(STORAGE_KEY);
+                if (saved !== null && !Number.isNaN(parseInt(saved, 10))) {
+                    current = parseInt(saved, 10);
+                }
+            } catch (e) {
+                // Fallback if localStorage is restricted in an in-app browser
+            }
+
+            const index = ((current % RECEPTIONIST_USERNAMES.length) + RECEPTIONIST_USERNAMES.length) % RECEPTIONIST_USERNAMES.length;
+            const next = (index + 1) % RECEPTIONIST_USERNAMES.length;
+
+            try {
+                window.localStorage.setItem(STORAGE_KEY, String(next));
+            } catch (e) {
+                // Ignore storage write errors
+            }
+
+            return index;
+        }
 
         (function () {
-            const params = new URLSearchParams(window.location.search);
-            const rawSource = params.get("start") || params.get("src") || params.get("utm_source") || TELEGRAM_CONFIG.defaultStartParam;
-            const cleanSource = rawSource.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+            const cta = document.getElementById("telegram-cta");
+            if (!cta || !RECEPTIONIST_USERNAMES.length) return;
 
-            const baseUrl = `https://t.me/${TELEGRAM_CONFIG.username}`;
-            const finalUrl = cleanSource ? `${baseUrl}?start=${cleanSource}` : baseUrl;
+            // Set an initial link immediately on page load
+            const initialIndex = getNextIndex();
+            cta.href = buildReceptionistUrl(RECEPTIONIST_USERNAMES[initialIndex]);
 
-            document.getElementById("telegram-cta").href = finalUrl;
+            // Advance to the next receptionist in order on click/tap so sequential visitors step 1 -> 2 -> 3 -> 1
+            let stepIndex = initialIndex;
+            cta.addEventListener("click", function () {
+                stepIndex = (stepIndex + 1) % RECEPTIONIST_USERNAMES.length;
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, String(stepIndex));
+                } catch (e) {
+                    // Ignore storage write errors
+                }
+                cta.href = buildReceptionistUrl(RECEPTIONIST_USERNAMES[stepIndex]);
+            });
         })();
     </script>
 </body>
