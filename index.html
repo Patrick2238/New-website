@@ -26,8 +26,10 @@
                         brand: {
                             light: '#eff6ff',
                             DEFAULT: '#1d4ed8',
-                            dark: '#0f172a',
-                            accent: '#2563eb'
+                            dark: '#07142b',
+                            navy: '#0c234b',
+                            accent: '#2563eb',
+                            gold: '#f59e0b'
                         }
                     }
                 }
@@ -36,49 +38,84 @@
     </script>
 
     <style>
+        /* Professional layered executive background */
+        .executive-bg {
+            background-color: #061024;
+            background-image:
+                radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.32) 0%, transparent 45%),
+                radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.18) 0%, transparent 55%),
+                linear-gradient(160deg, #050d1d 0%, #0a1d3f 52%, #071329 100%);
+        }
+
+        /* Subtle geometric grid overlay */
+        .grid-overlay {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+        }
+
         .fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
+            animation: fadeIn 0.4s ease-out forwards;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased flex flex-col min-h-screen">
+<body class="executive-bg text-slate-800 antialiased flex flex-col min-h-screen relative overflow-x-hidden">
 
-    <!-- Top Header -->
-    <header class="bg-white border-b border-slate-200 py-3.5 px-4 md:px-10 sticky top-0 z-30">
+    <!-- Ambient Decorative Background Layer -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute inset-0 grid-overlay"></div>
+        <!-- Soft glowing orbs -->
+        <div class="absolute -top-28 -left-24 w-96 h-96 rounded-full bg-blue-500/20 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-28 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl"></div>
+        <div class="absolute -bottom-32 left-1/3 w-[28rem] h-[28rem] rounded-full bg-sky-500/15 blur-3xl"></div>
+    </div>
+
+    <!-- Top Header (Frosted Dark Glass) -->
+    <header class="relative z-20 bg-slate-950/60 backdrop-blur-md border-b border-white/10 py-3.5 px-4 md:px-10 sticky top-0">
         <div class="max-w-5xl mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="bg-brand-dark text-white p-2 rounded-lg">
-                    <i class="ph ph-briefcase text-xl"></i>
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 p-2 rounded-xl shadow-md shadow-amber-500/20">
+                    <i class="ph-bold ph-briefcase text-xl"></i>
                 </div>
                 <div>
-                    <span class="font-bold text-base md:text-lg text-brand-dark block leading-tight">Myanmar Career Hub</span>
-                    <span class="text-xs text-slate-500">အဝေးမှ ဒစ်ဂျစ်တယ် လုပ်ငန်းအခွင့်အလမ်း</span>
+                    <span class="font-bold text-base md:text-lg text-white block leading-tight tracking-tight">Myanmar Career Hub</span>
+                    <span class="text-xs text-blue-200/80">အဝေးမှ ဒစ်ဂျစ်တယ် လုပ်ငန်းအခွင့်အလမ်း</span>
                 </div>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-                <i class="ph-fill ph-check-circle"></i> လျှောက်လွှာလက်ခံနေပါသည်
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                လျှောက်လွှာလက်ခံနေပါသည်
             </span>
         </div>
     </header>
 
     <!-- Main Container -->
-    <main class="flex-grow flex flex-col items-center justify-center w-full max-w-4xl mx-auto px-4 py-8 md:py-12">
+    <main class="relative z-10 flex-grow flex flex-col items-center justify-center w-full max-w-4xl mx-auto px-4 py-8 md:py-12">
 
         <!-- Single Front Page Card -->
-        <div class="w-full max-w-xl bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden fade-in">
+        <div class="w-full max-w-xl bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl shadow-black/50 border border-white/20 overflow-hidden fade-in">
             <!-- Top Banner -->
-            <div class="bg-brand-dark text-white px-6 py-6">
-                <p class="text-xs uppercase tracking-wider text-blue-300 font-semibold mb-1.5">
-                    အတွေ့အကြုံမလိုပါ • အခမဲ့ သင်ကြားပေးမည်
-                </p>
-                <h1 class="text-xl md:text-2xl font-bold leading-snug">
+            <div class="relative bg-gradient-to-br from-[#081938] via-[#0e2a5c] to-[#091c3d] text-white px-6 py-7 overflow-hidden">
+                <!-- Subtle Gold Accent Line -->
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-500 via-amber-400 to-blue-500"></div>
+
+                <div class="inline-flex items-center gap-1.5 text-xs tracking-wide text-amber-300 bg-amber-400/10 border border-amber-300/25 px-3 py-1 rounded-full font-semibold mb-3">
+                    <i class="ph-fill ph-sparkle"></i>
+                    <span>အတွေ့အကြုံမလိုပါ • အခမဲ့ သင်ကြားပေးမည်</span>
+                </div>
+
+                <h1 class="text-xl md:text-2xl font-bold leading-snug text-white">
                     Myanmar Career Hub မှ အွန်လိုင်းအလုပ်အကိုင် အခွင့်အလမ်းသစ်များ
                 </h1>
-                <p class="text-sm text-slate-300 mt-2">
+                <p class="text-sm text-blue-100/85 mt-2 leading-relaxed">
                     သင့်ဖုန်း သို့မဟုတ် ကွန်ပျူတာနှင့် အင်တာနက်ရှိရုံဖြင့် အဝေးမှ လုပ်ကိုင်နိုင်မည့် ရာထူးများအတွက် တိုက်ရိုက်လျှောက်ထားနိုင်ပါသည်။
                 </p>
             </div>
@@ -87,26 +124,30 @@
             <div class="p-6 md:p-8 space-y-6">
                 <!-- Available Positions -->
                 <div>
-                    <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-3">
+                    <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
                         လစ်လပ်ရာထူးများ
                     </h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="bg-brand-light border border-blue-100 rounded-xl p-4">
-                            <div class="flex items-center gap-2 text-brand-dark font-bold text-sm mb-1">
-                                <i class="ph-fill ph-share-network text-brand text-lg"></i>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="bg-gradient-to-b from-blue-50/90 to-slate-50 border border-blue-200/70 rounded-xl p-4 shadow-sm">
+                            <div class="flex items-center gap-2 text-brand-dark font-bold text-sm mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/10 text-blue-700 flex items-center justify-center shrink-0">
+                                    <i class="ph-fill ph-share-network text-base"></i>
+                                </span>
                                 <span>Social Media Manager</span>
                             </div>
-                            <p class="text-xs text-slate-600">
+                            <p class="text-xs text-slate-600 leading-relaxed">
                                 လူမှုကွန်ယက် မန်နေဂျာ — အကြောင်းအရာများ စီမံခန့်ခွဲခြင်းနှင့် ဆိုရှယ်မီဒီယာ လုပ်ငန်းများ ဆောင်ရွက်ခြင်း။
                             </p>
                         </div>
 
-                        <div class="bg-brand-light border border-blue-100 rounded-xl p-4">
-                            <div class="flex items-center gap-2 text-brand-dark font-bold text-sm mb-1">
-                                <i class="ph-fill ph-megaphone text-brand text-lg"></i>
+                        <div class="bg-gradient-to-b from-blue-50/90 to-slate-50 border border-blue-200/70 rounded-xl p-4 shadow-sm">
+                            <div class="flex items-center gap-2 text-brand-dark font-bold text-sm mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0">
+                                    <i class="ph-fill ph-megaphone text-base"></i>
+                                </span>
                                 <span>Marketing Manager</span>
                             </div>
-                            <p class="text-xs text-slate-600">
+                            <p class="text-xs text-slate-600 leading-relaxed">
                                 စျေးကွက်ရှာဖွေရေး မန်နေဂျာ — အွန်လိုင်း စျေးကွက်ရှာဖွေရေးနှင့် ဖောက်သည်ဆက်သွယ်ရေး စီမံခြင်း။
                             </p>
                         </div>
@@ -114,7 +155,7 @@
                 </div>
 
                 <!-- Requirements -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-sm text-slate-700">
+                <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-4 space-y-2.5 text-sm text-slate-700">
                     <p class="font-bold text-brand-dark flex items-center gap-2">
                         <i class="ph-fill ph-list-checks text-brand text-lg"></i>
                         လိုအပ်ချက်များ
@@ -139,7 +180,7 @@
                 <div class="space-y-3 pt-1">
                     <a id="telegram-cta"
                        href="https://t.me/myanmar_careers_bot?start=facebook"
-                       class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-4 px-6 rounded-xl transition flex items-center justify-center gap-2.5 shadow-md text-base">
+                       class="w-full bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-semibold py-4 px-6 rounded-xl transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-blue-600/25 text-base">
                         <i class="ph-fill ph-paper-plane-tilt text-xl"></i>
                         <span>Telegram မှတစ်ဆင့် အခုပဲ လျှောက်ထားမည်</span>
                     </a>
@@ -151,14 +192,14 @@
         </div>
 
         <!-- Privacy Note -->
-        <p id="privacy" class="text-xs text-slate-500 mt-6 flex items-center gap-1.5 text-center max-w-md">
-            <i class="ph-fill ph-lock-key"></i>
+        <p id="privacy" class="text-xs text-blue-100/75 mt-6 flex items-center gap-1.5 text-center max-w-md">
+            <i class="ph-fill ph-lock-key text-amber-300"></i>
             <span>လျှောက်ထားသူ၏ ကိုယ်ရေးအချက်အလက်များကို လျှို့ဝှက်ထိန်းသိမ်းထားပြီး အလုပ်ခေါ်ယူရေး အတွက်သာ အသုံးပြုပါသည်။</span>
         </p>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500">
+    <footer class="relative z-10 bg-slate-950/60 backdrop-blur-md border-t border-white/10 py-5 px-4 text-center text-xs text-blue-200/70">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <span>&copy; 2026 Myanmar Career Hub. All rights reserved.</span>
             <span>အဝေးမှ လုပ်ကိုင်နိုင်သော လုပ်ငန်းအစီအစဉ်</span>
@@ -166,12 +207,21 @@
     </footer>
 
     <script>
-        // Optional: forward ?src= or ?utm_source= from the page URL into the Telegram bot ?start= parameter
+        // Edit this object anytime to change which Telegram bot/username or source parameter the button opens
+        const TELEGRAM_CONFIG = {
+            username: "myanmar_careers_bot", // Change to any bot or chat username without "@"
+            defaultStartParam: "facebook"    // Used when opening a bot (?start=...)
+        };
+
         (function () {
             const params = new URLSearchParams(window.location.search);
-            const rawSource = params.get("start") || params.get("src") || params.get("utm_source") || "facebook";
-            const cleanSource = rawSource.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "facebook";
-            document.getElementById("telegram-cta").href = `https://t.me/myanmar_careers_bot?start=${cleanSource}`;
+            const rawSource = params.get("start") || params.get("src") || params.get("utm_source") || TELEGRAM_CONFIG.defaultStartParam;
+            const cleanSource = rawSource.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+
+            const baseUrl = `https://t.me/${TELEGRAM_CONFIG.username}`;
+            const finalUrl = cleanSource ? `${baseUrl}?start=${cleanSource}` : baseUrl;
+
+            document.getElementById("telegram-cta").href = finalUrl;
         })();
     </script>
 </body>
