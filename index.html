@@ -208,7 +208,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative z-10 bg-slate-950/60 backdrop-blur-md border-t border-white/10 py-4 px-4 text-center text-xs text-blue-200/70">
+    <footer class="relative z-10 bg-slate-950/60 backdrop-blur-md border-b border-white/10 py-4 px-4 text-center text-xs text-blue-200/70">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <span>&copy; 2026 Myanmar Career Hub. All rights reserved.</span>
             <span>အဝေးမှ လုပ်ကိုင်နိုင်သော လုပ်ငန်းအစီအစဉ်</span>
@@ -218,8 +218,7 @@
     <script>
         const RECEPTIONIST_USERNAMES = [
             "yiyik1996",
-            "Thuzar152",
-            "honey3513"
+            "Thuzar152"
         ];
 
         const PREFILL_MESSAGE = "မင်္ဂလာပါ! Myanmar Career Hub မှ အလုပ်လျှောက်ထားလိုပါသည်။";
@@ -263,14 +262,12 @@
                 const targetUrl = cta.href;
                 const assignedReceptionist = RECEPTIONIST_USERNAMES[activeIndex];
 
-                // Advance to next receptionist for subsequent clicks
                 activeIndex = (activeIndex + 1) % RECEPTIONIST_USERNAMES.length;
                 try {
                     window.localStorage.setItem(STORAGE_KEY, String(activeIndex));
                 } catch (e) {}
                 cta.href = buildReceptionistUrl(RECEPTIONIST_USERNAMES[activeIndex]);
 
-                // Fire Lead ONLY when the user clicks to contact on Telegram
                 if (typeof fbq === "function") {
                     event.preventDefault();
                     const eventId = "lead_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
